@@ -10,9 +10,19 @@ done
 # PORT__OP_NODE_P2P changes the published host port in docker-compose.
 # Keep the in-container listener fixed to match the container-side mapping.
 P2P_PORT="9003"
-L1_RPC_ENDPOINT="$OP_NODE__RPC_ENDPOINT"
-L1_BEACON_ENDPOINT="$OP_NODE__L1_BEACON"
-L1_RPC_TYPE="$OP_NODE__RPC_TYPE"
+L1_RPC_ENDPOINT="${OP_NODE__RPC_ENDPOINT:-}"
+L1_BEACON_ENDPOINT="${OP_NODE__L1_BEACON:-}"
+L1_RPC_TYPE="${OP_NODE__RPC_TYPE:-basic}"
+
+if [ -z "$L1_RPC_ENDPOINT" ]; then
+  echo "Error: OP_NODE__RPC_ENDPOINT is required (set it in .env)" >&2
+  exit 1
+fi
+
+if [ -z "$L1_BEACON_ENDPOINT" ]; then
+  echo "Error: OP_NODE__L1_BEACON is required (set it in .env)" >&2
+  exit 1
+fi
 export EXTENDED_ARG="${EXTENDED_ARG:-} --network=$NETWORK_NAME"
 
 # Override Holocene
