@@ -74,6 +74,7 @@ rm "$SNAPSHOT_CHECKSUM_PATH"
 echo "Creating JWT..."
 mkdir -p "$(dirname "$BEDROCK_JWT_PATH")"
 openssl rand -hex 32 > "$BEDROCK_JWT_PATH"
+chmod 600 "$BEDROCK_JWT_PATH"
 
 echo "Creating Bedrock flag..."
 touch "$INITIALIZED_FLAG"
