@@ -37,7 +37,7 @@ function download() {
   out_name="$(basename "$2")"
 
   mkdir -p "$out_dir"
-  aria2c --max-tries=0 -x 16 -s 16 -k100M --dir="$out_dir" --out="$out_name" "$1"
+  aria2c --max-tries=5 --retry-wait=5 -x 16 -s 16 -k100M --dir="$out_dir" --out="$out_name" "$1"
 }
 
 # verify_sha256_checksum: Verifies a downloaded file against a checksum file.
