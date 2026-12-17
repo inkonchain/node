@@ -11,7 +11,10 @@ error_exit() {
 
 # Load Environment Variables
 if [ -f .env ]; then
-    export $(cat .env | grep -v '#' | sed 's/\r$//' | awk '/=/ {print $1}' ) || error_exit "Failed to load .env file"
+    set -a
+    # shellcheck disable=SC1091
+    . ./.env || error_exit "Failed to load .env file"
+    set +a
 fi
 
 # Set default RPC URL with error checking
