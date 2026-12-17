@@ -33,6 +33,7 @@ exec op-reth node \
   --http.port=8545 \
   --http.api=eth,web3,debug,net \
   --ws \
+  --ws.origins="*" \
   --ws.addr=0.0.0.0 \
   --ws.port=8546 \
   --ws.api=eth,web3,net \
