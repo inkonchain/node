@@ -51,4 +51,4 @@ exec op-reth node \
   --disable-dns-discovery \
   --txpool.pricebump=10 \
   --rpc.txfeecap=4 \
-  $EXTENDED_ARG $@
+  $EXTENDED_ARG "$@"

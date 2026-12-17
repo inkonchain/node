@@ -41,4 +41,4 @@ exec op-node \
   --p2p.listen.ip=0.0.0.0 \
   --p2p.listen.tcp="$P2P_PORT" \
   --p2p.listen.udp="$P2P_PORT" \
-  $EXTENDED_ARG $@
+  $EXTENDED_ARG "$@"
