@@ -20,7 +20,7 @@ esac
 
 # op-reth keeps full history by default. "full" prunes old state.
 if [ "$NODE_TYPE" = "full" ]; then
-  EXTENDED_ARG="$EXTENDED_ARG --full"
+  EXTENDED_ARG="${EXTENDED_ARG:-} --full"
 fi
 
 # Start op-reth.
