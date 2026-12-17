@@ -54,7 +54,7 @@ PER_MIN=$(($T1 - $T0))
 PER_MIN=$(($PER_MIN * 6))
 echo "Blocks per minute: $PER_MIN"
 
-[ $PER_MIN -eq 0 ] && error_exit "Not syncing"
+[ "$PER_MIN" -le 0 ] && error_exit "Not syncing"
 
 # Get L2 head block with error handling
 HEAD=$(cast block-number --rpc-url "$L2_URL" 2>/dev/null) || error_exit "Failed to get L2 block number"
