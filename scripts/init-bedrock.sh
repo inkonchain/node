@@ -51,6 +51,7 @@ esac
 SNAPSHOT_URL="$SNAPSHOTS_BASE_URL/$NETWORK_NAME-0/latest/$NODE_TYPE"
 
 echo "Downloading snapshot checksum..."
+mkdir -p "$(dirname "$SNAPSHOT_CHECKSUM_PATH")"
 curl -fsSL "$SNAPSHOT_URL/checksum" -o "$SNAPSHOT_CHECKSUM_PATH"
 
 # The checksum file is "<sha256>  <snapshot filename>".
