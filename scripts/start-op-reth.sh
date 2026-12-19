@@ -9,7 +9,7 @@ done
 
 # op-reth selects the network by chain name rather than the op-node/op-geth
 # network name.
-case "$NETWORK_NAME" in
+case "${NETWORK_NAME:-}" in
   ink-mainnet) RETH_CHAIN="ink" ;;
   ink-sepolia) RETH_CHAIN="ink-sepolia" ;;
   *)
@@ -19,7 +19,7 @@ case "$NETWORK_NAME" in
 esac
 
 # op-reth keeps full history by default. "full" prunes old state.
-if [ "$NODE_TYPE" = "full" ]; then
+if [ "${NODE_TYPE:-}" = "full" ]; then
   EXTENDED_ARG="$EXTENDED_ARG --full"
 fi
 
