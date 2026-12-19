@@ -7,7 +7,7 @@ source ./scripts/utils.sh
 # Common variables.
 INITIALIZED_FLAG=/shared/initialized.txt
 BEDROCK_JWT_PATH=/shared/jwt.txt
-RETH_DATA_DIR=$BEDROCK_DATADIR
+RETH_DATA_DIR="$BEDROCK_DATADIR"
 SNAPSHOT_PATH=/downloads/snapshot.tar.zst
 SNAPSHOT_CHECKSUM_PATH=/downloads/snapshot.tar.zst.sha256
 SNAPSHOTS_BASE_URL="https://snapshots.optimism.io/api/snapshots"
@@ -68,8 +68,7 @@ echo "Extracting snapshot..."
 extractzst "$SNAPSHOT_PATH" "$RETH_DATA_DIR"
 
 # Remove downloaded files to save disk space
-rm "$SNAPSHOT_PATH"
-rm "$SNAPSHOT_CHECKSUM_PATH"
+rm -f "$SNAPSHOT_PATH" "$SNAPSHOT_CHECKSUM_PATH"
 
 echo "Creating JWT..."
 mkdir -p "$(dirname "$BEDROCK_JWT_PATH")"
