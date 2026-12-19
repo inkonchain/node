@@ -18,6 +18,9 @@ fi
 export ETH_RPC_URL=${ETH_RPC_URL:-http://localhost:${PORT__OP_RETH_HTTP:-9993}}
 [ -z "$ETH_RPC_URL" ] && error_exit "ETH_RPC_URL is not set"
 
+# Ensure cast is available before querying the node
+command -v cast >/dev/null 2>&1 || error_exit "cast (Foundry) is required but not found in PATH"
+
 # Get chain ID with error handling
 CHAIN_ID=$(cast chain-id 2>/dev/null) || error_exit "Failed to get chain ID"
 echo "Chain ID: $CHAIN_ID"
