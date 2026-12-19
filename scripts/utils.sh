@@ -51,7 +51,15 @@ function verify_sha256_checksum() {
   local expected_name="$3"
   local expected_hash checksum_name extra actual_hash
 
-  read -r expected_hash checksum_name extra < "$checksum_path"
+  if [[ ! -f "$checksum_path" ]]; then
+    echo "Checksum file not found: $checksum_path" >&2
+    exit 1
+  fi
+
+  if ! read -r expected_hash checksum_name extra < "$checksum_path"; then
+    echo "Unexpected empty or unreadable checksum file: $checksum_path" >&2
+    exit 1
+  fi
 
   if [[ -z "$expected_hash" || -z "$checksum_name" || -n "$extra" ]]; then
     echo "Unexpected checksum file format: $checksum_path" >&2
