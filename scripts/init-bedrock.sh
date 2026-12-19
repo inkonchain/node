@@ -54,7 +54,10 @@ echo "Downloading snapshot checksum..."
 curl -fsSL "$SNAPSHOT_URL/checksum" -o "$SNAPSHOT_CHECKSUM_PATH"
 
 # The checksum file is "<sha256>  <snapshot filename>".
-read -r _ SNAPSHOT_FILENAME _ < "$SNAPSHOT_CHECKSUM_PATH"
+if ! read -r _ SNAPSHOT_FILENAME _ < "$SNAPSHOT_CHECKSUM_PATH" || [[ -z "$SNAPSHOT_FILENAME" ]]; then
+  echo "Unexpected empty or malformed checksum file: $SNAPSHOT_CHECKSUM_PATH" >&2
+  exit 1
+fi
 validate_snapshot_filename "$SNAPSHOT_FILENAME"
 echo "Using snapshot file: $SNAPSHOT_FILENAME"
 
