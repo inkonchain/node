@@ -16,7 +16,7 @@ L1_RPC_TYPE="$OP_NODE__RPC_TYPE"
 export EXTENDED_ARG="${EXTENDED_ARG:-} --network=$NETWORK_NAME"
 
 # Override Holocene
-if [ ! -z "$OVERRIDE_HOLOCENE" ]; then
+if [ -n "${OVERRIDE_HOLOCENE:-}" ]; then
   EXTENDED_ARG="$EXTENDED_ARG --override.holocene=$OVERRIDE_HOLOCENE"
 fi
 
