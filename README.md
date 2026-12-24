@@ -136,7 +136,9 @@ Configuration notes:
 - `envs/<network>/op-node.env` already supplies the network P2P defaults, so
   most first-time setups only need the `.env` values above
 - `PORT__OP_NODE_P2P` changes the published host port in `docker-compose.yml`.
-  The in-container `op-node` listener still uses `9003`
+  The in-container `op-node` listener still uses `9003`, but peers see the
+  published port in the node record. If a router maps different external ports,
+  set `OP_NODE_P2P_ADVERTISE_TCP` and `OP_NODE_P2P_ADVERTISE_UDP` in `.env`
 - For `ink-mainnet`, switch the healthcheck reference RPC to
   `https://rpc-gel.inkonchain.com`
 - Advanced wrapper inputs such as `OVERRIDE_HOLOCENE` and `EXTENDED_ARG` live
