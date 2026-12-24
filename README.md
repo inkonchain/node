@@ -26,9 +26,18 @@ and the
 
 ### Migrating from the `op-geth` stack
 
-- `op-geth` data cannot be reused. `op-reth` starts from an `op-reth` snapshot
-  (see [Snapshot sources](#snapshot-sources)), so run `docker compose down -v`
-  once, or remove the old `op_geth` volume, to reclaim the disk
+- Stop the old stack with `docker compose down` **before updating the checkout**.
+  Removing only `op_geth` leaves `/shared/initialized.txt` in the `shared`
+  volume. That marker makes `bedrock-init` skip the [snapshot restore](#snapshot-sources)
+  even when the new `op_reth` volume is empty.
+- To keep monitoring history, list the old project's volumes with
+  `docker volume ls --filter label=com.docker.compose.project=node` (replace
+  `node` with your Compose project name). Verify the names, then remove the
+  old `shared` volume and, if you no longer need the chain data, `op_geth`.
+  For the default `node` project this is `docker volume rm node_shared node_op_geth`.
+  This permanently deletes those volumes. If you want to discard **all** data,
+  including monitoring history, use `docker compose down -v` on the old checkout
+  instead. The new Compose file no longer declares `op_geth`.
 - Port variables were renamed from `PORT__OP_GETH_*` to `PORT__OP_RETH_*`, and
   `envs/<network>/op-geth.env` is now `envs/<network>/op-reth.env`. Update any
   existing `.env`
