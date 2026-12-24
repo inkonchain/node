@@ -285,7 +285,10 @@ This removes all local chain and monitoring data.
 
 ### Estimate remaining sync time
 
-`progress.sh` uses Foundry's `cast` on the host machine.
+`progress.sh` uses Foundry's `cast` on the host machine. It samples both the local
+node and the public L2 head ten seconds apart. If the gap stays the same or
+grows, the script reports that the node is not catching up instead of giving
+an ETA. Retry after another sample to account for short bursts of activity.
 
 The `bedrock-init` container installs Foundry for its own image build, but that
 does not make `cast` available on your host shell. Install Foundry locally if
