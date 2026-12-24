@@ -43,6 +43,7 @@ echo "L2_URL set to: $L2_URL"
 echo "Getting initial block number..."
 T0=$(cast block-number --rpc-url "$ETH_RPC_URL" 2>/dev/null) || error_exit "Failed to get initial block number"
 echo "Initial block: $T0"
+HEAD0=$(cast block-number --rpc-url "$L2_URL" 2>/dev/null) || error_exit "Failed to get initial L2 block number"
 echo "Waiting 10 seconds..."
 sleep 10
 echo "Getting final block number..."
@@ -63,7 +64,15 @@ BEHIND=$((HEAD - T1))
 
 # Calculate time estimates
 echo "Calculating time estimates..."
-MINUTES=$((BEHIND / PER_MIN))
+# Only the rate at which the gap shrinks contributes to catching up.
+CATCHUP_PER_MIN=$((PER_MIN - (HEAD - HEAD0) * 6))
+if [ "$BEHIND" -gt 0 ] && [ "$CATCHUP_PER_MIN" -le 0 ]; then
+    error_exit "Local node is not catching up to the L2 head; retry with another sample"
+fi
+MINUTES=0
+if [ "$BEHIND" -gt 0 ]; then
+    MINUTES=$((BEHIND / CATCHUP_PER_MIN))
+fi
 HOURS=$((MINUTES / 60))
 
 if [ $MINUTES -le 60 ] ; then
