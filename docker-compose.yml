@@ -35,6 +35,10 @@ services:
     restart: unless-stopped
     stop_grace_period: 5m
     entrypoint: /scripts/start-op-node.sh
+    environment:
+      # Advertise the published ports, not the container's fixed listeners.
+      OP_NODE_P2P_ADVERTISE_TCP: "${OP_NODE_P2P_ADVERTISE_TCP:-${PORT__OP_NODE_P2P:-9003}}"
+      OP_NODE_P2P_ADVERTISE_UDP: "${OP_NODE_P2P_ADVERTISE_UDP:-${PORT__OP_NODE_P2P:-9003}}"
     env_file:
       - ./envs/${NETWORK_NAME}/op-node.env
       - .env
