@@ -359,13 +359,11 @@
           "mappings": [
             {
               "options": {
-                "from": 0,
-                "result": {
+                "0": {
                   "text": "SYNCED"
-                },
-                "to": 1000
+                }
               },
-              "type": "range"
+              "type": "value"
             }
           ],
           "thresholds": {
